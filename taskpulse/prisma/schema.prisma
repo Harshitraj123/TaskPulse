@@ -1,4 +1,4 @@
-
+// use prisma-8
 
 model User {
   id                String    @id
@@ -9,11 +9,11 @@ model User {
 }
 
 model Todo {
-  id        String   @id @default(cuid())
+  id        String   @id @onCreate(cuid(2))
   title     String
   completed Boolean  @default(false)
   user      User     @relation(fields: [userId], references: [id])
   userId    String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
 }
